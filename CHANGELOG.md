@@ -1,5 +1,11 @@
 # What’s new
 
+## 0.7.7 · Security updates for bundled libraries
+- Updated the libraries inside the app that had published security advisories: ws 8.23.4, undici 7.30.1, nodemailer 10.1.4, fast-uri 3.1.9 and 4.2.4, semver 7.8.6. Most of these advisories describe ways to slow down or crash a connection.
+- glob and minimatch still have open advisories. Only the static file plugin uses them, in a mode this app does not turn on.
+- The build tool vite is now 8.3.7. It is not part of the published image.
+- No features or settings changed.
+
 ## 0.7.6 · Fixes from the Windows retest
 - Opening a saved run now says so: "Showing the settings of Run #N". The test form is filled from that run (fee, capital, strategy, dates). Your earlier unsaved values are kept, and "Back to my previous form values" restores them. Ordinary backtests discard the form's sealed window start, so opening one keeps the value you had. Experiment runs retain the split in their evaluation protocol and load that saved split. A prior Trends selection cannot override the opened run's market; Back also restores the Trends form.
 - Export configuration: a sealed window start outside the test period now says so, naming the field, the date and the period, instead of "Request failed". The form shows the same message under the field as soon as the dates do not fit, before you export. Importing a validated preset immediately recomputes the field warning and accessibility state.
